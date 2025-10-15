@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>サッカースタジアム</title>
+    <style>
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            background: #0a0a0a;
+            color: #fff;
+        }
+
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .hamburger {
+            width: 30px;
+            height: 24px;
+            position: relative;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: #fff;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger span:nth-child(1) {
+            top: 0;
+        }
+
+        .hamburger span:nth-child(2) {
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .hamburger span:nth-child(3) {
+            bottom: 0;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            top: 50%;
+            transform: translateY(-50%) rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            bottom: 50%;
+            transform: translateY(50%) rotate(-45deg);
+        }
+
+        .menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 100px 40px 40px;
+            transition: right 0.4s ease;
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .menu.active {
+            right: 0;
+        }
+
+        .menu-links {
+            list-style: none;
+        }
+
+        .menu-links li {
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.3s ease;
+        }
+
+        .menu.active .menu-links li {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .menu.active .menu-links li:nth-child(1) { transition-delay: 0.1s; }
+        .menu.active .menu-links li:nth-child(2) { transition-delay: 0.2s; }
+        .menu.active .menu-links li:nth-child(3) { transition-delay: 0.3s; }
+        .menu.active .menu-links li:nth-child(4) { transition-delay: 0.4s; }
+
+        .menu-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .menu-links a:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transform: translateX(10px);
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+header {
+            background: linear-gradient(135deg, rgb(123, 48, 146) 20% , rgb(42, 6, 124) 80%);
+            color: rgb(190, 61, 14);
+            padding: 60px 40px;
+            justify-content: center;
+        }
+.meta{
+    justify-content: center;
+    display: flex;
+    margin: 20px;
+    gap: 40px;
+    font-size: 30px;
+}
+
+        .note {
+            background: rgb(237, 188, 114);
+            padding: 25px;
+            width: 300px;
+            height: 200px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+
+        .note h2{
+            margin-top: 0;
+        }
+
+        .note ul {
+            margin-left: 20px;
+        }
+
+        .note a {
+            color: rgb(236, 241, 236);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .note a:hover {
+            color: rgb(240, 248, 243);
+        }
+
+        .footer {
+            color: rgb(76, 18, 202);
+            display: flex;
+            justify-content: center;
+        }
+
+    </style>
+</head>
+<body>
+        <div class="logo">Chronos Dev</div>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    
+
+    <div class="menu-overlay" onclick="toggleMenu()"></div>
+    
+    <nav class="menu">
+        <ul class="menu-links">
+            <li><a href="#" onclick="toggleMenu()">ホーム</a></li>
+            <li><a href="#features" onclick="toggleMenu()">特徴</a></li>
+            <li><a href="#gallery" onclick="toggleMenu()">ギャラリー</a></li>
+            <li><a href="#contact" onclick="toggleMenu()">お問い合わせ</a></li>
+        </ul>
+    </nav>
+
+<header>
+    <h1>あきプロ現環境最強ランキング</h1>
+    <div class="meta">
+        <span>🔥🔥モード？？？</span>
+        <span>あいつは飢えた獣</span>
+        <span>あき虐はもうやめて</span>
+    </div>
+</header>
+<div class="note">
+    <h2>🗒️目次</h2>
+    <ul>
+        <li><a href="#detail">１．あきプロとは</a></li>
+        <li><a href="rank">２．最強ランキング</a></li>
+    </ul>
+</div>
+
+
+        <footer>
+            <p>このコードはフリーです。</p>
+        </footer>
+
+<script>
+        function toggleMenu() {
+            const hamburger = document.querySelector('.hamburger');
+            const menu = document.querySelector('.menu');
+            const overlay = document.querySelector('.menu-overlay');
+            
+            hamburger.classList.toggle('active');
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+    </script>    
+</body>
+
+</html>
